@@ -269,7 +269,7 @@
             <% section.cover_fields.each do |field| %>
               <% next unless field.is_a?(Hash) %>
               <% field_value = evaluate_field_value(field, @mica_rent) %>
-              <% next if field_hidden?(field, field_value) %>
+              <% next if cover_field_hidden?(field, field_value, @mica_rent) %>
               <tr class="cover-field-row">
                 <td class="cover-field-label"><%= field['label'] %></td>
                 <td class="cover-field-value">
@@ -405,13 +405,16 @@
                     <div style="font-weight: bold; font-size: 10pt;"><%= (client && client[:subtitle]) || 'POR SU PROPIO DERECHO' %></div>
                   </td>
                   <td style="width: 50%; padding: 20px 20px 20px 40px; text-align: center; vertical-align: top; border: none;">
-                    <div style="font-weight: bold; font-size: 11pt;"><%= Micontrato::Helpers::FieldHelper::MICA_SIGNATURE_LABEL %></div>
+                    <div style="font-weight: bold; font-size: 11pt;"><%= (mica && mica[:title]) || Micontrato::Helpers::FieldHelper::MICA_SIGNATURE_LABEL %></div>
                     <div style="font-size: 10pt;"><%= (mica && mica[:company]) || Micontrato::Helpers::FieldHelper::MICA_RAZON_SOCIAL %></div>
                     <div style="height: 80px;"></div>
                     <div style="border-top: 1px solid #000; margin: 0 auto; width: 85%;"></div>
-                    <div style="font-weight: bold; font-size: 11pt; margin-top: 8px;">"FIRMA MICA RENT"</div>
+                    <div style="font-weight: bold; font-size: 11pt; margin-top: 8px;"><%= (mica && mica[:signature_line]) || '"FIRMA MICA RENT"' %></div>
                     <div style="font-weight: bold; font-size: 10pt; margin-top: 25px;"><%= (mica && mica[:name]) || Micontrato::Helpers::FieldHelper::MICA_REPRESENTANTE_LEGAL %></div>
-                    <div style="font-weight: bold; font-size: 10pt;">REPRESENTANTE LEGAL</div>
+                    <% if mica && mica[:email].to_s.strip != '' %>
+                      <div style="font-size: 10pt;"><%= mica[:email] %></div>
+                    <% end %>
+                    <div style="font-weight: bold; font-size: 10pt;"><%= (mica && mica[:subtitle]) || 'REPRESENTANTE LEGAL' %></div>
                   </td>
                 </tr>
               </table>
