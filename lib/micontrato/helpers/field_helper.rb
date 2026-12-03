@@ -5,6 +5,7 @@ require_relative "spanish_amount_in_words"
 require_relative "document_text"
 require_relative "label_rules"
 require_relative "display_template"
+require_relative "field_visibility"
 
 module Micontrato
   module Helpers
@@ -16,11 +17,11 @@ module Micontrato
       include DocumentText
       include LabelRules
       include DisplayTemplate
+      include FieldVisibility
 
       MICA_RAZON_SOCIAL = "MCTC PLATAFORMA DE RENTAS, S.A.P.I. DE C.V."
       MICA_REPRESENTANTE_LEGAL = "JULIAN STASTNY"
       MICA_SIGNATURE_LABEL = '"MICA RENT"'
-      EMPTY_VALUE_PLACEHOLDER = "N/A"
 
       GUARANTOR_ROLE_LABELS = {
         "bondsman" => "FIADOR",
@@ -80,33 +81,6 @@ module Micontrato
         path.to_s.split(".").reduce(mica_rent) do |object, method_name|
           object&.public_send(method_name)
         end
-      end
-
-      # A row the template asks to drop when its value is blank (`hide_when_blank`, e.g.
-      # rentas adelantadas when none were requested) hides like an `is_hidden` one.
-      def field_hidden?(field, value)
-        return true if field["is_hidden"]
-
-        field["hide_when_blank"] && empty_value?(value)
-      end
-
-      # What a document has nothing to say about: a blank value, a zero amount (a maintenance
-      # fee the form stores as 0) and the "N/A" the form stores for no services.
-      def empty_value?(value)
-        return value.zero? if value.is_a?(Numeric)
-
-        value.blank? || value.to_s.strip.casecmp?(EMPTY_VALUE_PLACEHOLDER)
-      end
-
-      # The printed row: hidden by its formatted text, or by the value behind it (a zero
-      # amount prints as "$0 MXN (CERO PESOS...)", which is not blank).
-      def cover_field_hidden?(field, formatted_value, mica_rent)
-        return true if field_hidden?(field, formatted_value)
-        return false unless field["hide_when_blank"] && field["is_dynamic"] && !template_field?(field) && field["display_value"].present?
-
-        empty_value?(resolve_display_path(mica_rent, field["display_value"]))
-      rescue StandardError
-        false
       end
 
       # The explicit data_type wins; templates that predate it fall back to the label
