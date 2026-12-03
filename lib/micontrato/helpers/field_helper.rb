@@ -5,6 +5,7 @@ require_relative "spanish_amount_in_words"
 require_relative "document_text"
 require_relative "label_rules"
 require_relative "display_template"
+require_relative "field_visibility"
 
 module Micontrato
   module Helpers
@@ -16,6 +17,7 @@ module Micontrato
       include DocumentText
       include LabelRules
       include DisplayTemplate
+      include FieldVisibility
 
       MICA_RAZON_SOCIAL = "MCTC PLATAFORMA DE RENTAS, S.A.P.I. DE C.V."
       MICA_REPRESENTANTE_LEGAL = "JULIAN STASTNY"
@@ -79,14 +81,6 @@ module Micontrato
         path.to_s.split(".").reduce(mica_rent) do |object, method_name|
           object&.public_send(method_name)
         end
-      end
-
-      # A row the template asks to drop when its value is blank (`hide_when_blank`, e.g.
-      # rentas adelantadas when none were requested) hides like an `is_hidden` one.
-      def field_hidden?(field, value)
-        return true if field["is_hidden"]
-
-        field["hide_when_blank"] && value.blank?
       end
 
       # The explicit data_type wins; templates that predate it fall back to the label

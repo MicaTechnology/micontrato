@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    micontrato (1.2.2)
+    micontrato (1.2.3)
 
 GEM
   remote: https://rubygems.org/
@@ -40,6 +40,7 @@ GEM
 
 PLATFORMS
   arm64-darwin-23
+  x86_64-linux
 
 DEPENDENCIES
   micontrato!

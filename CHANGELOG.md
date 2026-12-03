@@ -1,5 +1,13 @@
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-02
+
+- The CPS signature block prints the provider's label, signature line, representative email
+  and subtitle from the `mica` signature participant (`title`, `signature_line`, `email`,
+  `subtitle`), falling back to Mica's: a white-label company signs as itself.
+- `hide_when_blank` also hides a zero amount and the "N/A" placeholder
+  (`empty_value?`, `cover_field_hidden?`).
+
 ## [1.2.2] - 2026-11-10
 
 - An image clause spans the document width (`width: 100%`) instead of printing at its natural
