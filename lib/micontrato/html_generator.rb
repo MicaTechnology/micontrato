@@ -69,14 +69,18 @@ module Micontrato
       end
     end
 
-    def render_image_clause(clause)
+    # An image takes its own height and a page of its own. A wrapper as tall as the sheet is
+    # taller than the printable area (the sheet minus the PDF margins) and spilled onto the
+    # next page as a blank band above whatever follows. The page break after it is left out
+    # when the document already breaks there.
+    def render_image_clause(clause, page_break_after: true)
       image_src = clause_image_src(clause)
       return "" unless image_src.present?
 
-      '<div style="display: table; width: 100%; height: 355.6mm; text-align: center;">' \
-        '<div style="display: table-cell; vertical-align: middle;">' \
-        "<img src=\"#{image_src}\" style=\"max-width: 100%; height: auto;\" />" \
-        "</div></div>"
+      page_break = page_break_after ? " page-break-after: always;" : ""
+      "<div class=\"clause-image\" style=\"text-align: center; page-break-inside: avoid;#{page_break}\">" \
+        "<img src=\"#{image_src}\" style=\"width: 100%; height: auto;\" />" \
+        "</div>"
     end
 
     def render_standard_clause(clause)
