@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    micontrato (1.2.3)
+    micontrato (1.2.4)
 
 GEM
   remote: https://rubygems.org/

@@ -1,5 +1,12 @@
 ## [Unreleased]
 
+## [1.2.4] - 2026-12-08
+
+- An image clause takes the height of its image instead of a fixed full-sheet height
+  (`355.6mm`), which was taller than the printable area and left a blank band at the top of the
+  next PDF page. It still gets a page of its own: a page break follows it unless the next clause
+  already is one.
+
 ## [1.2.3] - 2026-12-02
 
 - The CPS signature block prints the provider's label, signature line, representative email

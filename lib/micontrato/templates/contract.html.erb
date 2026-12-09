@@ -315,10 +315,13 @@
           <!-- Image Clause -->
           <% image_src = clause_image_src(clause) %>
           <% if image_src.present? %>
-            <div style="display: table; width: 100%; height: 355.6mm; text-align: center;">
-              <div style="display: table-cell; vertical-align: middle;">
-                <img src="<%= image_src %>" style="width: 100%; height: auto;" />
-              </div>
+            <%# The image takes its own height: a wrapper as tall as the sheet is taller than the
+                printable area (the sheet minus the PDF margins) and spilled onto the next page as a
+                blank band. It still gets a page of its own unless a page break follows it. %>
+            <% next_clause = @clauses[clause_index + 1] %>
+            <% breaks_page_after_image = next_clause && next_clause.clause_type != 'page_break' %>
+            <div class="clause-image" style="text-align: center; page-break-inside: avoid;<%= ' page-break-after: always;' if breaks_page_after_image %>">
+              <img src="<%= image_src %>" style="width: 100%; height: auto;" />
             </div>
           <% end %>
         <% elsif clause.clause_type == 'pdf_attachment' %>
