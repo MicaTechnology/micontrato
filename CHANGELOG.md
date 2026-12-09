@@ -1,5 +1,12 @@
 ## [Unreleased]
 
+## [1.2.5] - 2026-12-09
+
+- Fix: 1.2.4 only corrected image clauses of the body. An image clause of the header (the key
+  points page) was still wrapped in the fixed full-sheet height and kept leaving the blank band
+  at the top of the next PDF page. Both now render through `render_image_clause`: the image
+  takes its own height and is followed by a page break.
+
 ## [1.2.4] - 2026-12-08
 
 - An image clause takes the height of its image instead of a fixed full-sheet height
